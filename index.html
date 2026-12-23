@@ -47,6 +47,27 @@ body {
   pointer-events: none;
 }
 
+  .character-sprite {
+  position: absolute;
+  z-index: 2;
+
+  /* Character positioning */
+  bottom: 3%;
+  left: 12%;
+
+  /* Character size */
+  height: 85%;
+  width: auto;
+  max-width: 65%;
+
+  object-fit: contain;
+  object-position: bottom;
+
+  pointer-events: none;
+  user-select: none;
+
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.2));
+
 .title {
   position: absolute;
   top: 4%;
@@ -244,6 +265,13 @@ body {
   <img class="scene-art"
        src="https://files.catbox.moe/sut55w.png"
        alt="Visual novel classroom background">
+
+  <!-- Character sprite -->
+<img
+  class="character-sprite"
+  src="https://files.catbox.moe/ufyncx.png"
+  alt="hi"
+>
 
   <div class="title">CAELA'S LINKS <span>✿</span></div>
 
