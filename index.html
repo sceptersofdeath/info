@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caela's Little World</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17243c;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.scene {
+  height: 100vh;
+  min-height: 560px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #8195b8;
+}
+
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(15,35,65,.12) 60%,
+    rgba(15,35,65,.35)
+  );
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  z-index: 2;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: white;
+  text-shadow: 1px 2px 5px #263a61;
+}
+
+.title span { color: #f6c5df; }
+
+.vn-controls {
+  position: absolute;
+  right: 2%;
+  bottom: 37%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vn-controls button {
+  border: 1px solid #d9ecff;
+  background: linear-gradient(#71c5e8, #2678ac);
+  color: white;
+  padding: 7px 11px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #253d60;
+}
+
+.vn-controls button:hover,
+.vn-controls button.active {
+  background: #e9a9cf;
+}
+
+.dialogue-box {
+  position: absolute;
+  z-index: 4;
+  left: 2%;
+  right: 7%;
+  bottom: 3%;
+  min-height: 29%;
+  padding: 46px 35px 25px;
+  background: rgba(25, 68, 112, .84);
+  border: 2px solid #d6efff;
+  outline: 1px solid rgba(255,255,255,.5);
+  outline-offset: 4px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 25px rgba(130,200,255,.18),
+              0 4px 20px rgba(0,0,0,.3);
+  cursor: pointer;
+}
+
+.dialogue-box::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214,239,255,.55);
+  pointer-events: none;
+}
+
+.nameplate {
+  position: absolute;
+  top: -29px;
+  left: 20px;
+  min-width: 190px;
+  padding: 7px 20px;
+  background: linear-gradient(90deg,#285a82,#559cc0,#285a82);
+  border: 2px solid #e5f5ff;
+  border-radius: 5px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.nameplate::before,
+.nameplate::after {
+  content: "✿";
+  position: absolute;
+  color: #f5c3df;
+  font-size: 27px;
+  top: -13px;
+}
+.nameplate::before { left: -10px; }
+.nameplate::after { right: -10px; }
+
+.dialogue-text {
+  position: relative;
+  z-index: 2;
+  font-family: "Courier New", monospace;
+  font-size: clamp(15px, 2vw, 21px);
+  line-height: 1.7;
+  text-shadow: 1px 2px 3px #152b49;
+  white-space: pre-line;
+}
+
+.continue {
+  position: absolute;
+  right: 13px;
+  bottom: 7px;
+  color: #fff;
+  font-size: 22px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(5px); }
+}
+
+.menu {
+  position: absolute;
+  z-index: 6;
+  top: 17%;
+  right: 5%;
+  width: min(330px, 40%);
+  padding: 22px;
+  background: rgba(20,48,83,.94);
+  border: 2px solid #d9edff;
+  box-shadow: 0 5px 25px #192d4c;
+}
+
+.menu[hidden], .log[hidden] { display:none; }
+
+.menu h2 {
+  text-align: center;
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #f4c7df;
+}
+
+.menu a, .menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  color: white;
+  background: rgba(120,170,215,.2);
+  border: 1px solid rgba(220,240,255,.4);
+  text-decoration: none;
+  text-align: left;
+  font: 16px Georgia, serif;
+  cursor: pointer;
+}
+
+.menu a:hover, .menu button:hover {
+  background: rgba(225,165,205,.35);
+}
+
+.log {
+  position: absolute;
+  z-index: 8;
+  inset: 10%;
+  padding: 25px;
+  overflow: auto;
+  background: rgba(15,35,65,.97);
+  border: 2px solid white;
+  line-height: 1.7;
+}
+
+.log button {
+  padding: 8px 18px;
+  background: #3c83b2;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+}
+
+@media(max-width:650px) {
+  .scene { min-height: 100svh; }
+  .scene-art { object-position: 43% center; }
+  .dialogue-box {
+    left: 3%;
+    right: 12%;
+    bottom: 3%;
+    min-height: 30%;
+    padding: 38px 16px 22px;
+  }
+  .nameplate { min-width: 125px; font-size: 17px; }
+  .dialogue-text { font-size: 15px; }
+  .vn-controls { right: 2%; bottom: 38%; gap: 5px; }
+  .vn-controls button { padding: 6px 7px; font-size: 9px; }
+  .menu { width: 58%; right: 5%; }
+}
+</style>
+</head>
+
+<body>
+<main class="scene">
+
+  <!-- Replace this image with your own classroom background -->
+  <img class="scene-art"
+       src="assets/classroom.webp"
+       alt="Visual novel classroom background">
+
+  <div class="title">CAELA'S LITTLE WORLD <span>✿</span></div>
+
+  <nav class="vn-controls">
+    <button id="auto">AUTO</button>
+    <button id="skip">SKIP</button>
+    <button id="history">LOG</button>
+    <button id="menuButton">MENU</button>
+  </nav>
+
+  <section class="dialogue-box" id="dialogue">
+    <div class="nameplate" id="speaker">Caela</div>
+    <div class="dialogue-text" id="text"></div>
+    <div class="continue">▼</div>
+  </section>
+
+  <section class="menu" id="menu" hidden>
+    <h2>MENU</h2>
+    <a href="https://www.youtube.com/" target="_blank">✿ YouTube</a>
+    <a href="https://open.spotify.com/" target="_blank">✿ Spotify</a>
+    <a href="https://github.com/" target="_blank">✿ GitHub</a>
+    <a href="https://www.pinterest.com/" target="_blank">✿ Pinterest</a>
+    <button onclick="about()">About me</button>
+    <button onclick="contact()">Contact</button>
+    <button onclick="closeMenu()">Return</button>
+  </section>
+
+  <section class="log" id="log" hidden>
+    <h2>Dialogue History</h2>
+    <div id="historyText"></div>
+    <br>
+    <button onclick="closeLog()">Close</button>
+  </section>
+
+</main>
+
+<script>
+const scenes = [
+  ["Caela", "Oh! Hello there. Welcome to my little corner of the internet. ♡"],
+  ["Caela", "I've been waiting for you! There are lots of places to explore here."],
+  ["Caela", "I made this little space to collect all my favorite links and things."],
+  ["Caela", "So... where would you like to go? You can choose from the menu! ✿"]
+];
+
+let current = 0;
+let typing = false;
+let timer;
+let autoMode = false;
+let skipMode = false;
+let history = [];
+
+const text = document.getElementById("text");
+const speaker = document.getElementById("speaker");
+const menu = document.getElementById("menu");
+
+function showScene() {
+  clearInterval(timer);
+  const [name, message] = scenes[current];
+  speaker.textContent = name;
+  text.textContent = "";
+  typing = true;
+  let i = 0;
+
+  timer = setInterval(() => {
+    if (i < message.length) {
+      text.textContent += message[i++];
+    } else {
+      clearInterval(timer);
+      typing = false;
+      history.push(name + ": " + message);
+      if (autoMode) setTimeout(nextScene, 1800);
+    }
+  }, skipMode ? 5 : 32);
+}
+
+function nextScene() {
+  if (typing) {
+    clearInterval(timer);
+    text.textContent = scenes[current][1];
+    typing = false;
+    return;
+  }
+  current = (current + 1) % scenes.length;
+  showScene();
+}
+
+document.getElementById("dialogue").addEventListener("click", nextScene);
+
+document.getElementById("auto").onclick = function() {
+  autoMode = !autoMode;
+  this.classList.toggle("active", autoMode);
+  if (autoMode && !typing) setTimeout(nextScene, 1000);
+};
+
+document.getElementById("skip").onclick = function() {
+  skipMode = !skipMode;
+  this.classList.toggle("active", skipMode);
+};
+
+document.getElementById("menuButton").onclick = () => {
+  menu.hidden = !menu.hidden;
+};
+
+function closeMenu() { menu.hidden = true; }
+
+function about() {
+  menu.hidden = true;
+  speaker.textContent = "Caela";
+  text.textContent = "Just a girl who loves games, music, anime, and collecting little things from the internet. ♡";
+}
+
+function contact() {
+  menu.hidden = true;
+  speaker.textContent = "Caela";
+  text.textContent = "You can find my contact information here! Add your email or social links to the menu. ✿";
+}
+
+document.getElementById("history").onclick = () => {
+  document.getElementById("historyText").innerHTML =
+    history.map(item => "<p>" + item + "</p>").join("");
+  document.getElementById("log").hidden = false;
+};
+
+function closeLog() {
+  document.getElementById("log").hidden = true;
+}
+
+showScene();
+</script>
+</body>
+</html>
