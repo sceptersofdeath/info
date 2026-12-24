@@ -272,24 +272,77 @@ body {
   .menu { width: 58%; right: 5%; }
 }
 
-.vn-status {
+/* STATUS DRAWER */
+
+.status-drawer {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: 100px;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+
+  transform: translateX(calc(100% - 42px));
+  transition: transform 0.45s ease;
+}
+
+.status-drawer.open {
+  transform: translateX(0);
+}
+
+/* SIDE TAB */
+
+.status-tab {
+  width: 42px;
+  min-height: 125px;
+  padding: 12px 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(210, 190, 230, 0.95);
+  color: white;
+
+  border: 2px solid white;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+
+  outline: 1px solid #b99bce;
+  cursor: pointer;
+
+  box-shadow: -4px 3px 12px rgba(50, 35, 80, 0.15);
+}
+
+.status-tab span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.status-tab:hover {
+  background: #b99bce;
+}
+
+/* STATUS WINDOW */
+
+.vn-status {
   width: 220px;
   box-sizing: border-box;
   padding: 12px;
-  z-index: 100;
 
-  background: rgba(25, 68, 112, .20);
+  background: rgba(238, 225, 249, 0.20);
   border: 2px solid white;
   outline: 1px solid #b99bce;
-  border-radius: 12px;
+  border-radius: 0 0 0 12px;
 
  
-  color: #ffffff;
+  color: #705583;
   font-family: ms gothic;
 }
+
 
 .status-title {
   text-align: center;
@@ -376,9 +429,19 @@ body {
 >
 
   <div class="title">CAELA'S LINKS <span>✿</span></div>
+<div class="status-drawer" id="statusDrawer">
 
-<aside class="vn-status">
-  <div class="status-title">✿ STATUS ✿</div>
+  <button
+    class="status-tab"
+    id="statusToggle"
+    aria-expanded="false"
+    aria-controls="statusPanel"
+  >
+    <span>♡ STATUS ♡</span>
+  </button>
+
+  <aside class="vn-status" id="statusPanel">
+  <div class="status-title">STATUS </div>
   <div class="status-online">♡ ONLINE </div>
 
   <div class="status-entry">
@@ -540,6 +603,22 @@ function closeLog() {
 }
 
 showScene();
+
+  const statusDrawer = document.getElementById("statusDrawer");
+const statusToggle = document.getElementById("statusToggle");
+
+statusToggle.addEventListener("click", () => {
+  const isOpen = statusDrawer.classList.toggle("open");
+
+  statusToggle.setAttribute("aria-expanded", isOpen);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    statusDrawer.classList.remove("open");
+    statusToggle.setAttribute("aria-expanded", "false");
+  }
+});
 </script>
 </body>
 </html>
