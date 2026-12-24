@@ -429,7 +429,24 @@ body {
 >
 
   <div class="title">CAELA'S LINKS <span>✿</span></div>
-<div class="status-drawer" id="statusDrawer">
+
+
+
+
+  <nav class="vn-controls">
+    <button id="auto">AUTO</button>
+    <button id="skip">SKIP</button>
+    <button id="history">LOG</button>
+    <button id="menuButton">MENU</button>
+  </nav>
+
+  <section class="dialogue-box" id="dialogue">
+    <div class="nameplate" id="speaker">Caela</div>
+    <div class="dialogue-text" id="text"></div>
+    <div class="continue">▼</div>
+  </section>
+
+  <div class="status-drawer" id="statusDrawer">
 
   <button
     class="status-tab"
@@ -475,21 +492,7 @@ body {
     ✧ currently in my world ✧
   </div>
 </aside>
-
-</section>
-
-  <nav class="vn-controls">
-    <button id="auto">AUTO</button>
-    <button id="skip">SKIP</button>
-    <button id="history">LOG</button>
-    <button id="menuButton">MENU</button>
-  </nav>
-
-  <section class="dialogue-box" id="dialogue">
-    <div class="nameplate" id="speaker">Caela</div>
-    <div class="dialogue-text" id="text"></div>
-    <div class="continue">▼</div>
-  </section>
+    
 
   <section class="menu" id="menu" hidden>
     <h2>MENU</h2>
@@ -561,7 +564,15 @@ function nextScene() {
   showScene();
 }
 
-document.getElementById("dialogue").addEventListener("click", nextScene);
+document.getElementById("dialogue").addEventListener("click", (event) => {
+  if (event.target.closest(
+    "button, a, .status-drawer, .vn-status, .status-tab"
+  )) {
+    return;
+  }
+
+  nextScene();
+});
 
 document.getElementById("auto").onclick = function() {
   autoMode = !autoMode;
@@ -603,36 +614,30 @@ function closeLog() {
 }
 
 
-(() => {
-  const drawer = document.getElementById("statusDrawer");
-  const toggle = document.getElementById("statusToggle");
+// INDEPENDENT STATUS DRAWER
+const statusDrawer = document.getElementById("statusDrawer");
+const statusToggle = document.getElementById("statusToggle");
 
-  if (!drawer || !toggle) return;
-
-  // Prevent status clicks from advancing the VN dialogue
-  drawer.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
-
-  toggle.addEventListener("click", (event) => {
+if (statusDrawer && statusToggle) {
+  statusToggle.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    const isOpen = drawer.classList.toggle("open");
+    statusDrawer.classList.toggle("open");
 
-    toggle.setAttribute("aria-expanded", String(isOpen));
+    statusToggle.setAttribute(
+      "aria-expanded",
+      statusDrawer.classList.contains("open")
+    );
   });
 
-  // Close with Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      drawer.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
+      statusDrawer.classList.remove("open");
+      statusToggle.setAttribute("aria-expanded", "false");
     }
   });
-})();
-
-  showScene();
+}
 </script>
  
 </body>
