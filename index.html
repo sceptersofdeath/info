@@ -63,22 +63,7 @@ body {
 }
 
 
-  /* Character positioning */
-  bottom: 3%;
-  left: 12%;
-
-  /* Character size */
-  height: 85%;
-  width: auto;
-  max-width: 65%;
-
-  object-fit: contain;
-  object-position: bottom;
-
-  pointer-events: none;
-  user-select: none;
-
-  filter: drop-shadow(0 3px 8px rgba(0,0,0,.2));
+ 
 
 .title {
   position: absolute;
@@ -326,6 +311,8 @@ body {
   background: #b99bce;
 }
 
+
+  
 /* STATUS WINDOW */
 
 .vn-status {
@@ -433,6 +420,7 @@ body {
 
 
 
+
   <nav class="vn-controls">
     <button id="auto">AUTO</button>
     <button id="skip">SKIP</button>
@@ -446,6 +434,27 @@ body {
     <div class="continue">▼</div>
   </section>
 
+
+
+  <section class="menu" id="menu" hidden>
+    <h2>MENU</h2>
+    <a href="https://x.com/sakuranoutas" target="_blank">🌸 twitter</a>
+    <a href="https://open.spotify.com/user/31g3475ggfhpqbmfugbao3eagc2a?si=79630d49d66d4017" target="_blank">🌸 spotify</a>
+    <a href="https://steamcommunity.com/id/smtiii/" target="_blank">🌸 steam</a>
+    <a href="https://letterboxd.com/caela/" target="_blank">🌸 letterboxd</a>
+    <button onclick="about()">About me</button>
+    <button onclick="contact()">Contact</button>
+    <button onclick="closeMenu()">Return</button>
+  </section>
+
+  <section class="log" id="log" hidden>
+    <h2>Dialogue History</h2>
+    <div id="historyText"></div>
+    <br>
+    <button onclick="closeLog()">Close</button>
+  </section>
+
+</main>
   <div class="status-drawer" id="statusDrawer">
 
   <button
@@ -492,28 +501,8 @@ body {
     ✧ currently in my world ✧
   </div>
 </aside>
-    
-
-  <section class="menu" id="menu" hidden>
-    <h2>MENU</h2>
-    <a href="https://x.com/sakuranoutas" target="_blank">🌸 twitter</a>
-    <a href="https://open.spotify.com/user/31g3475ggfhpqbmfugbao3eagc2a?si=79630d49d66d4017" target="_blank">🌸 spotify</a>
-    <a href="https://steamcommunity.com/id/smtiii/" target="_blank">🌸 steam</a>
-    <a href="https://letterboxd.com/caela/" target="_blank">🌸 letterboxd</a>
-    <button onclick="about()">About me</button>
-    <button onclick="contact()">Contact</button>
-    <button onclick="closeMenu()">Return</button>
-  </section>
-
-  <section class="log" id="log" hidden>
-    <h2>Dialogue History</h2>
-    <div id="historyText"></div>
-    <br>
-    <button onclick="closeLog()">Close</button>
-  </section>
-
-</main>
-
+  </div>
+  
 <script>
 const scenes = [
   ["Caela", "Heeyyyy! Welcome to my little corner of the internet. ♡"],
@@ -564,15 +553,11 @@ function nextScene() {
   showScene();
 }
 
-document.getElementById("dialogue").addEventListener("click", (event) => {
-  if (event.target.closest(
-    "button, a, .status-drawer, .vn-status, .status-tab"
-  )) {
-    return;
-  }
+document.getElementById("dialogue")
+  .addEventListener("click", nextScene);
 
-  nextScene();
-});
+ 
+
 
 document.getElementById("auto").onclick = function() {
   autoMode = !autoMode;
@@ -638,6 +623,7 @@ if (statusDrawer && statusToggle) {
     }
   });
 }
+  showScene();
 </script>
  
 </body>
