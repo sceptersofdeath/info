@@ -604,21 +604,39 @@ function closeLog() {
 
 showScene();
 
-  const statusDrawer = document.getElementById("statusDrawer");
-const statusToggle = document.getElementById("statusToggle");
-
-statusToggle.addEventListener("click", () => {
-  const isOpen = statusDrawer.classList.toggle("open");
-
-  statusToggle.setAttribute("aria-expanded", isOpen);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    statusDrawer.classList.remove("open");
-    statusToggle.setAttribute("aria-expanded", "false");
-  }
-});
 </script>
+
+  <script>
+    <script>
+(() => {
+  const drawer = document.getElementById("statusDrawer");
+  const toggle = document.getElementById("statusToggle");
+
+  if (!drawer || !toggle) return;
+
+  // Prevent status clicks from advancing the VN dialogue
+  drawer.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
+
+  toggle.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const isOpen = drawer.classList.toggle("open");
+
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Close with Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      drawer.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
+</script>
+  </script>
 </body>
 </html>
