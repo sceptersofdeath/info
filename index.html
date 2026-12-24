@@ -272,94 +272,94 @@ body {
   .menu { width: 58%; right: 5%; }
 }
 
-.activity-window {
+.vn-status {
   position: fixed;
   top: 20px;
   right: 20px;
-  width: 215px;
-  max-width: calc(100vw - 40px);
+  width: 220px;
+  box-sizing: border-box;
   padding: 12px;
-  z-index: 20;
+  z-index: 100;
 
-  background: rgba(245, 235, 250, 0.91);
-  border: 2px solid #fff;
-  outline: 1px solid #c6a8d9;
+  background: rgba(238, 225, 249, 0.92);
+  border: 2px solid white;
+  outline: 1px solid #b99bce;
   border-radius: 12px;
 
   box-shadow:
-    0 0 0 3px rgba(225, 205, 240, 0.5),
-    inset 0 0 15px rgba(255,255,255,0.8),
-    0 5px 18px rgba(80, 55, 110, 0.2);
+    0 0 0 3px rgba(207, 180, 226, 0.4),
+    inset 0 0 14px white,
+    0 5px 20px rgba(50, 35, 80, 0.2);
 
   backdrop-filter: blur(10px);
-  color: #665477;
+  color: #705583;
   font-family: Georgia, serif;
 }
 
-.activity-header {
+.status-title {
   text-align: center;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #a77dbb;
-  padding-bottom: 9px;
-  margin-bottom: 7px;
-  border-bottom: 1px dashed #d5b8e2;
-}
-
-.online-dot {
-  display: block;
-  margin-top: 5px;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1px;
-  color: #8da995;
+  color: #9469ad;
+  padding-bottom: 5px;
 }
 
-.activity-item {
+.status-online {
+  text-align: center;
+  font-size: 9px;
+  color: #8cae9b;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed #cdb5dc;
+}
+
+.status-entry {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 5px;
-  margin: 4px 0;
-  background: rgba(255,255,255,0.42);
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 7px;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px dashed #d7c4e3;
 }
 
-.activity-icon {
-  font-size: 18px;
-  width: 22px;
+.status-icon {
+  font-size: 21px;
+  width: 28px;
   text-align: center;
 }
 
-.activity-item small {
+.status-entry small {
   display: block;
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1px;
-  color: #b18bc3;
+  color: #a582ba;
 }
 
-.activity-item strong {
+.status-entry strong {
   display: block;
-  font-size: 11px;
-  color: #725c85;
+  font-size: 12px;
+  color: #705583;
   margin-top: 2px;
 }
 
-.activity-item p {
+.status-entry p {
+  font-size: 10px;
+  color: #a18dac;
   margin: 2px 0 0;
-  font-size: 9px;
-  color: #a18eac;
 }
 
-.activity-footer {
+.status-footer {
   text-align: center;
   font-size: 9px;
-  letter-spacing: 1px;
-  color: #b18bc3;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed #d5b8e2;
+  color: #a582ba;
+  padding-top: 9px;
+}
+
+@media (max-width: 600px) {
+  .vn-status {
+    top: 10px;
+    right: 10px;
+    width: 185px;
+    padding: 9px;
+  }
 }
   
 </style>
@@ -382,14 +382,41 @@ body {
 
   <div class="title">CAELA'S LINKS <span>✿</span></div>
 
-<div class="activity-header">
-  ✧･ﾟ: MY LITTLE CORNER :･ﾟ✧
-  <span class="online-dot">♡ ONLINE ♡</span>
-</div>
+<aside class="vn-status">
+  <div class="status-title">✿ MY LITTLE CORNER ✿</div>
+  <div class="status-online">♡ ONLINE ♡</div>
 
-  <div class="activity-footer">
-  ✿ currently in my world ✿
-</div>
+  <div class="status-entry">
+    <span class="status-icon">🎮</span>
+    <div>
+      <small>PLAYING</small>
+      <strong>CLANNAD</strong>
+      <p>Visual Novel</p>
+    </div>
+  </div>
+
+  <div class="status-entry">
+    <span class="status-icon">📺</span>
+    <div>
+      <small>WATCHING</small>
+      <strong>Higurashi</strong>
+      <p>Episode 04</p>
+    </div>
+  </div>
+
+  <div class="status-entry">
+    <span class="status-icon">♫</span>
+    <div>
+      <small>LISTENING TO</small>
+      <strong>Lamp</strong>
+      <p>For Lovers</p>
+    </div>
+  </div>
+
+  <div class="status-footer">
+    ✧ currently in my world ✧
+  </div>
+</aside>
 
 </section>
 
