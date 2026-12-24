@@ -271,6 +271,73 @@ body {
   .vn-controls button { padding: 6px 7px; font-size: 9px; }
   .menu { width: 58%; right: 5%; }
 }
+
+  .activity-window {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 230px;
+  max-width: calc(100vw - 40px);
+  padding: 10px 12px;
+  z-index: 20;
+
+  background: rgba(190, 215, 245, 0.82);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  outline: 1px solid #829fc8;
+  border-radius: 8px;
+
+  box-shadow:
+    0 0 0 3px rgba(170, 195, 230, 0.45),
+    inset 0 0 12px rgba(255, 255, 255, 0.5),
+    0 5px 18px rgba(35, 50, 90, 0.2);
+
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+}
+
+.activity-header {
+  font-size: 10px;
+  text-align: center;
+  padding-bottom: 7px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.8);
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 2px;
+}
+
+.activity-icon {
+  font-size: 17px;
+}
+
+.activity-item small {
+  display: block;
+  font-size: 8px;
+  opacity: 0.7;
+}
+
+.activity-item strong {
+  display: block;
+  font-size: 11px;
+}
+
+.activity-item p {
+  margin: 2px 0 0;
+  font-size: 9px;
+}
+
+.activity-footer {
+  text-align: center;
+  font-size: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.8);
+}
+  
 </style>
 </head>
 
@@ -290,6 +357,47 @@ body {
 >
 
   <div class="title">CAELA'S LINKS <span>✿</span></div>
+
+  <!-- Activity Window -->
+<section class="activity-window">
+
+  <div class="activity-header">
+    ✧ NOW PLAYING ✧
+    <span class="online-dot">● ONLINE</span>
+  </div>
+
+  <div class="activity-item">
+    <span class="activity-icon">🎮</span>
+    <div>
+      <small>PLAYING</small>
+      <strong>CLANNAD</strong>
+      <p>Visual Novel</p>
+    </div>
+  </div>
+
+  <div class="activity-item">
+    <span class="activity-icon">📺</span>
+    <div>
+      <small>WATCHING</small>
+      <strong>Higurashi</strong>
+      <p>Episode 04</p>
+    </div>
+  </div>
+
+  <div class="activity-item">
+    <span class="activity-icon">♫</span>
+    <div>
+      <small>LISTENING TO</small>
+      <strong>Example Artist</strong>
+      <p>Example Song</p>
+    </div>
+  </div>
+
+  <div class="activity-footer">
+    ♡ CAELA'S STATUS WINDOW ♡
+  </div>
+
+</section>
 
   <nav class="vn-controls">
     <button id="auto">AUTO</button>
